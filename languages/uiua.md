@@ -33,6 +33,16 @@
 ```
 
 ```uiua
+# Put array values to stack.
+°⊟ [1 2 3]
+```
+
+```uiua
+# Swap 2 top most stack values.
+⊃⋅∘∘
+```
+
+```uiua
 # Multiple the second value by 10
 ⍜(⊡2|×10) [1 2 3 4]
 ```
