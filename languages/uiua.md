@@ -47,7 +47,12 @@
 
 ```uiua
 # Swap 2 top most stack values.
-⊃⋅∘∘
+⊂ ⊃⋅∘∘ 2 1
+[1 2]
+# Most of the time is better to use `bakwards`
+# To flip order of first two arguments of the function.
+˜⊂ 2 1
+[1 2]
 ```
 
 ```uiua
