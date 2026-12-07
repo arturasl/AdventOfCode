@@ -28,6 +28,15 @@
 ```
 
 ```uiua
+# Run for checks on the top to arguments.
+⊃(=|=@?◌|=@?|1) @a @b
+# Find the first place that returned 1.
+⊢⊚ ⊂₄
+# Run function at that position.
+⨬(⊢|⊣|⊢|@$)
+```
+
+```uiua
 # Puth the next three values to an array.
 ⊟₃ 1 2 3
 ```
