@@ -28,20 +28,19 @@
 ```
 
 ```uiua
-# Run for checks on the top to arguments.
-⊃(=|=@?◌|=@?|1) @a @b
-# Find the first place that returned 1.
-⊢⊚ ⊂₄
-# Run function at that position.
-⨬(⊢|⊣|⊢|@$)
+# Use assert for more complex checks.
+@? @a
+⍣(
+  ⍩1˙⍤= # If two values are the same.
+| ⍩2˙⍤=@?◌ # If second value is `?`.
+| ⍩3˙⍤=@? # If first value is `?`.
+| 4 # Otherwise
+)
 ```
 
 ```uiua
 # Puth the next three values to an array.
 ⊟₃ 1 2 3
-```
-
-```uiua
 # Put array values to stack.
 °⊟ [1 2 3]
 ```
