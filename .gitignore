@@ -30,3 +30,6 @@
 **/*.python-version
 **/.venv
 **/__pycache__
+
+# UIUA
+**/uiua-modules/
