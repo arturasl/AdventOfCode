@@ -1,36 +1,37 @@
 ~ "r.ua" ~ R W
 
-R.Read
+L ← R.Read
 
-⊸(▽¬⊸∊[□"$"]◴♭≡(⊂₃⊃(R.N|R.F|R.S)))
+L
+▽¬⊸∊[□"$"]◴♭≡(⊂₃⊃(R.N|R.F|R.S))
 ≡(
-  ∩&p⊃($"(declare-const _-y Int)"|$"(declare-const _-x Int)")
+  ∩&p⊃($"(declare-const _-y Real)"|$"(declare-const _-x Real)")
 )
 
-≡(
-  ⍣( #
-    ⊸R.AResolved
-    ⍩(
-      ⊃(R.N|°⊟ R.C)
-      ⟜(&p $"(assert (= _-y _))")
-      &p $"(assert (= _-x _))"
-    )
-  | #
-    ⊸R.AOffset
-    ⍩(
-      ⊸(⊙W⊃(R.N|⊢ R.C|R.F))
-      &p $"(assert (= _-y (+ _-y _)))"
-      ⊙W⊃(R.N|⊣ R.C|R.F)
-      &p $"(assert (= _-x (+ _-x _)))"
-    )
-  | #
-    ⍩(
-      ⊃(R.N|R.F|R.S)
-      ⊃(&p $"(assert (= _-y (/ (+ _-y _-y) 2)))"
-      | &p $"(assert (= _-x (/ (+ _-x _-x) 2)))")
-    )
+L
+≡⍣(
+  ⊸R.AResolved
+  ⍩(
+    ⊃(R.N|°⊟ R.C)
+    ⟜(&p $"(assert (= _-y _))")
+    &p $"(assert (= _-x _))"
+  )
+| ⊸R.AOffset
+  ⍩(
+    ⊸(⊙W⊃(R.N|⊢ R.C|R.F))
+    &p $"(assert (= _-y (+ _-y _)))"
+    ⊙W⊃(R.N|⊣ R.C|R.F)
+    &p $"(assert (= _-x (+ _-x _)))"
+  )
+| ⍩(
+    ⊃(R.N|R.F|R.S)
+    ⊃(&p $"(assert (= _-y (/ (+ _-y _-y) 2)))"
+    | &p $"(assert (= _-x (/ (+ _-x _-x) 2)))")
   )
 )
 
 &p "(check-sat)"
-&p "(get-value (SHOVEL-y SHOVEL-x))"
+&p "(get-value (X-y))"
+&p "(get-value (X-x))"
+# ((X-y (- 16194)))
+# ((X-x 10559))
