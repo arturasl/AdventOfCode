@@ -81,8 +81,8 @@ ClusterAtPos ← (
 )
 # ClusterAtPos 0_0 map [¯1_¯1] [1] M
 
-Clusters ← memo(
-  PointPoses M [] map [¯1_¯1] [1] M
+Clusters ← (
+  ⊃(PointPoses|[]|map [¯1_¯1] [1]|∘)
   # ? Candidates Result Vissited M
   ⍢(°⊂                         # Pos Candidates ? Candidates
     ⊃(ClusterAtPos⊙⋅⋅⊙∘|⋅⊙⊙⋅∘) # Cluster Visisted Candidates Result M ? Pos Candidates Result Visisted M
@@ -93,5 +93,5 @@ Clusters ← memo(
   ▽⊸≡(≠0⧻°□)
 )
 
-Clusters
+# ≡(⧻°□) Clusters ResolveM M
 # ≡&p ResolveM M
