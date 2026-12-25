@@ -31,8 +31,8 @@ SimplB ← ⍜⊡(Simpl′ @| "|LJ") 2_1 ⍜⊡(Simpl′ @- "#-F7") 2_1
 SimplC ← ⍜(⊡[2_2 2_0 0_2 0_0])("####"◌)
 Simpl  ← SimplC SimplB SimplR SimplL SimplT
 
+# Letter ? Letter Expected Have
 ResolveChars′ ← (
-  # Letter ? Letter Expected Have
   ⨬(@$◌|∘) /× ≡(↥⊃(=|=@.◌)°⊟) ⍉⊟ ⊃(⋅∘|⋅⋅∘|∘)
 )
 ResolveChars ← (
@@ -96,9 +96,9 @@ ClusterAtPos ← (
 
 Clusters ← (
   ⊃(PointPoses|[]|map [¯1_¯1] [1]|∘)
-  # ? Candidates Result Vissited M
+  # ? Candidates Result Visited M
   ⍢(°⊂                         # Pos Candidates ? Candidates
-    ⊃(ClusterAtPos⊙⋅⋅⊙∘|⋅⊙⊙⋅∘) # Cluster Visisted Candidates Result M ? Pos Candidates Result Visisted M
+    ⊃(ClusterAtPos⊙⋅⋅⊙∘|⋅⊙⊙⋅∘) # Cluster Visited Candidates Result M ? Pos Candidates Result Visited M
     ⊃(⋅⋅∘|⊂⊃(□|⋅⋅⋅∘)|⋅∘|⋅⋅⋅⋅∘)
   | ≠0⧻
   )
@@ -106,6 +106,36 @@ Clusters ← (
   ▽⊸≡(≠0⧻°□)
 )
 
+# M ? Mods M
+ApplyMods ← (
+  =0⊸⧻
+  ⨬(⍜⊡(∘◌)⊃(≡(°□⊢°□)|⋅∘|≡(°□⊣°□))
+  | ⋅∘
+  )
+)
+
+~SEntry {Depth Mods}
+
+# M ? Cluster M
+FillIn ← (
+  [˜SEntry []] ⊸(-1⧻)
+  # [SEntry 0 [[□1_2 □@z] {2_1 @x}] SEntry 0 [{1_2 @z}]]
+  # [SEntry ¯1 []]
+  ⍢(°⊂                                                                     # SEntry Stack ? Stack
+    ⊃(⊡SEntry.Depth⊙⋅∘|ApplyMods SEntry.Mods⊙⋅⋅∘|⊙⊙⊙∘)                     # ClusterPos NewM SEntry Stack Cluster M ? SEntry Stack Cluster M
+    ResolveChars⤚NS                                                        # Chars ClusterPos ? ClusterPos NewM
+    ≡(SEntry ⊃(-1⋅⋅SEntry.Depth|⊂₃⊂⊃(⋅□|□|↯0_2 []|⋅⋅SEntry.Mods)))⊙⊃(¤|⋅¤) # NSEntries ? Chars ClusterPos SEntry
+    ⊂                                                                      # NStack | NSEntries Stack
+  | ≠¯1 SEntry.Depth ⊢
+  )
+  ApplyMods SEntry.Mods⊃(⊢|⋅⋅∘)
+)
+
+FullyFill ← ∧(FillIn °□⊢) Clusters ⊃(∘|∘) ResolveM
+
+# Clusters M
 # ≡(⧻°□) Clusters ResolveM M
 # ≡&p ResolveM M
-MToCost ResolveM M
+# MToCost ResolveM M
+
+MToCost FullyFill M
