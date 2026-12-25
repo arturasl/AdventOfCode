@@ -136,9 +136,6 @@ FillC ← (
   ⋅⋅⋅∘
 )
 
-# | ResolveChars′ @- "----"
-# | ResolveChars′ @| "||||"
-
 # Move1 Move2 Cur Prev
 Walk′ ← ⊙◌+⨬(⊙⋅∘|⋅⊙∘)◡(≍+⊙⋅⊙∘)
 
@@ -174,6 +171,9 @@ IsCyclicMods ← /↥ ≡(IsCycleAt°□) ⊃(≡⊢|⋅¤)⟜ApplyMods
 # ArrMods ? ArrMods M
 RemoveCyclicMods ← ▽¬⤚≡IsCyclicMods⊙¤
 
+# Sols M ? Sols M
+ApplySingularSols ← ⊃(▽⊸≡(≠1⧻°□)|∧(⨬(◌∘|ApplyMods⊢)=1⊸⧻°□))
+
 CompResolvedM ← memo(ResolveM M)
 ≡&p CompResolvedM
 &p""
@@ -183,11 +183,14 @@ CompClusters ← memo(Clusters CompResolvedM)
 &p""
 
 CompFillCs ← memo(⍚FillC CompClusters¤CompResolvedM)
-&p $"Sols per cluster: _" ≡(⧻°□) CompFillCs
-&p $"Search space: _" /×≡(⧻°□) CompFillCs
-&p""
 
-z ← memo(⍚RemoveCyclicMods CompFillCs¤CompResolvedM)
-&p $"Sols per cluster: _" ≡(⧻°□) z
-&p $"Search space: _" /×≡(⧻°□) z
-&p""
+CompFillCs CompResolvedM
+5
+⍥(
+  ⊸(&p $"Sols per cluster: _" ≡(⧻°□))
+  ⊸(&p $"Search space: _" /×≡(⧻°□))
+  ◡(&p $"Cost: _" MToCost◌)
+  &p""
+  ApplySingularSols ⍚RemoveCyclicMods ⊙⊃(¤|∘)
+)
+◌ ◌
