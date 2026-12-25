@@ -72,3 +72,16 @@
 1 2 3
 ###
 ```
+
+```
+# Create array by repeating a character 3 times.
+↯3@.
+"..."
+
+# Transform matrix elements to its coordinates.
+⇡△[1_2 3_4]
+╭─
+╷ 0 0  1 0
+╷ 0 1  1 1
+           ╯
+```
