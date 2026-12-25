@@ -136,18 +136,44 @@ FillC ← (
   ⋅⋅⋅∘
 )
 
-CompResolvedM ← memo(ResolveM M)
-≡&p CompResolvedM
+# | ResolveChars′ @- "----"
+# | ResolveChars′ @| "||||"
 
-CompClusters ← memo(Clusters CompResolvedM)
-&p $"Clusters: _" ≡(⧻°□) CompClusters
+# Move1 Move2 Cur Prev
+Walk′ ← ⊙◌+⨬(⊙⋅∘|⋅⊙∘)◡(≍+⊙⋅⊙∘)
 
-CompFillCs ← memo(≡(□FillC°□) CompClusters¤CompResolvedM)
-&p $"Sols per cluster: _" ≡(⧻°□) CompFillCs
-&p $"Search space: _" /×≡(⧻°□) CompFillCs
+# Path ? Start M
+Walk ← (
+  ⊃(˜⊂[[¯1 ¯1]]|⋅∘|map [[¯1 ¯1]] [1]) # Path M Visited ? Start M
+  ⍢(°⊟⊸↙₂                             # Cur Prev Path ? Path
+    ⊃(⊙⊙⊙∘|insert SS 1 ⊙⋅⋅⋅∘)         # Cur Prev Path M NVisited ? Cur Prev Path M Visited
+    ◡(⊡⊙⋅⋅∘)                          # Ch Cur Prev Path M NVisited
+    ⊗"#.F7JL-|"
+    ⨬(⊙◌
+    | ⊙◌
+    | Walk′ [0 1] [1 0]
+    | Walk′ [0 ¯1] [1 0]
+    | Walk′ [0 ¯1] [¯1 0]
+    | Walk′ [0 1] [¯1 0]
+    | Walk′ [0 1] [0 ¯1]
+    | Walk′ [1 0] [¯1 0]
+    )
+    ⊂
+  | ¬has⊃(⊢|⋅⋅∘)
+  )
+  ⇌↘₁⇌
+  ⊙⋅◌
+)
 
-# ≡&p ResolveM M
-# MToCost ResolveM M
-# ∧(FillC °□⊢) Clusters ⊃(∘|∘) ResolveM
+# Ok ? At M
+IsCycleAt ← ¬≍°⊟↙₂Walk
 
-# FillC (°□⊢Clusters M) M
+# CompResolvedM ← memo(ResolveM M)
+# ≡&p CompResolvedM
+#
+# CompClusters ← memo(Clusters CompResolvedM)
+# &p $"Clusters: _" ≡(⧻°□) CompClusters
+#
+# CompFillCs ← memo(≡(□FillC°□) CompClusters¤CompResolvedM)
+# &p $"Sols per cluster: _" ≡(⧻°□) CompFillCs
+# &p $"Search space: _" /×≡(⧻°□) CompFillCs
