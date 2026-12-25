@@ -114,28 +114,40 @@ ApplyMods ← (
   )
 )
 
-~SEntry {Depth Mods}
+~FillSE {Depth Mods}
 
-# M ? Cluster M
-FillIn ← (
-  [˜SEntry []] ⊸(-1⧻)
-  # [SEntry 0 [[□1_2 □@z] {2_1 @x}] SEntry 0 [{1_2 @z}]]
-  # [SEntry ¯1 []]
-  ⍢(°⊂                                                                     # SEntry Stack ? Stack
-    ⊃(⊡SEntry.Depth⊙⋅∘|ApplyMods SEntry.Mods⊙⋅⋅∘|⊙⊙⊙∘)                     # ClusterPos NewM SEntry Stack Cluster M ? SEntry Stack Cluster M
-    ResolveChars⤚NS                                                        # Chars ClusterPos ? ClusterPos NewM
-    ≡(SEntry ⊃(-1⋅⋅SEntry.Depth|⊂₃⊂⊃(⋅□|□|↯0_2 []|⋅⋅SEntry.Mods)))⊙⊃(¤|⋅¤) # NSEntries ? Chars ClusterPos SEntry
-    ⊂                                                                      # NStack | NSEntries Stack
-  | ≠¯1 SEntry.Depth ⊢
+# SolMods ? Cluster M
+FillC ← (
+  ⊃([˜FillSE []] -1⧻|⊙∘|{})                            # Stack Cluster M Sols ? Cluster M
+  ⍢(°⊂                                                 # SEntry Stack ? Stack
+    ⊃(⊡FillSE.Depth⊙⋅∘|ApplyMods FillSE.Mods⊙⋅⋅∘|⊙⊙⊙∘) # ClusterPos NewM SEntry Stack Cluster M ? SEntry Stack Cluster M
+    ResolveChars⤚NS                                    # Chars ClusterPos ? ClusterPos NewM
+    ⊙⊃(¤|⋅¤)
+    ⊃(FillSE.Depth⋅⋅⊢                                               # Depth ? Char [ClusterPos] [SEntry]
+    | ≡(FillSE⊃(-1⋅⋅FillSE.Depth|⊂₃⊂⊃(⋅□|□|↯0_2 []|⋅⋅FillSE.Mods))) # NSEntries ? Chars [ClusterPos] [SEntry]
+    )
+    ≠0
+    ⨬(≡FillSE.Mods   # Mods ? NSEntries
+      ⊃(⋅⊙⊙∘|⊂⊙⋅⋅⋅∘) # Stack Cluster M NSol ? Mods Stack Cluster M Sol
+    | ⊂              # NStack ? NSEntries Stack
+    )
+  | ≠0 ⧻
   )
-  ApplyMods SEntry.Mods⊃(⊢|⋅⋅∘)
+  ⋅⋅⋅∘
 )
 
-FullyFill ← ∧(FillIn °□⊢) Clusters ⊃(∘|∘) ResolveM
+CompResolvedM ← memo(ResolveM M)
+≡&p CompResolvedM
 
-# Clusters M
-# ≡(⧻°□) Clusters ResolveM M
+CompClusters ← memo(Clusters CompResolvedM)
+&p $"Clusters: _" ≡(⧻°□) CompClusters
+
+CompFillCs ← memo(≡(□FillC°□) CompClusters¤CompResolvedM)
+&p $"Sols per cluster: _" ≡(⧻°□) CompFillCs
+&p $"Search space: _" /×≡(⧻°□) CompFillCs
+
 # ≡&p ResolveM M
 # MToCost ResolveM M
+# ∧(FillC °□⊢) Clusters ⊃(∘|∘) ResolveM
 
-MToCost FullyFill M
+# FillC (°□⊢Clusters M) M
