@@ -168,12 +168,26 @@ Walk ← (
 # Ok ? At M
 IsCycleAt ← ¬≍°⊟↙₂Walk
 
-# CompResolvedM ← memo(ResolveM M)
-# ≡&p CompResolvedM
-#
-# CompClusters ← memo(Clusters CompResolvedM)
-# &p $"Clusters: _" ≡(⧻°□) CompClusters
-#
-# CompFillCs ← memo(≡(□FillC°□) CompClusters¤CompResolvedM)
-# &p $"Sols per cluster: _" ≡(⧻°□) CompFillCs
-# &p $"Search space: _" /×≡(⧻°□) CompFillCs
+# Ok ? Mods M
+IsCyclicMods ← /↥ ≡(IsCycleAt°□) ⊃(≡⊢|⋅¤)⟜ApplyMods
+
+# ArrMods ? ArrMods M
+RemoveCyclicMods ← ▽¬⤚≡IsCyclicMods⊙¤
+
+CompResolvedM ← memo(ResolveM M)
+≡&p CompResolvedM
+&p""
+
+CompClusters ← memo(Clusters CompResolvedM)
+&p $"Clusters: _" ≡(⧻°□) CompClusters
+&p""
+
+CompFillCs ← memo(⍚FillC CompClusters¤CompResolvedM)
+&p $"Sols per cluster: _" ≡(⧻°□) CompFillCs
+&p $"Search space: _" /×≡(⧻°□) CompFillCs
+&p""
+
+z ← memo(⍚RemoveCyclicMods CompFillCs¤CompResolvedM)
+&p $"Sols per cluster: _" ≡(⧻°□) z
+&p $"Search space: _" /×≡(⧻°□) z
+&p""
