@@ -31,16 +31,29 @@ SimplB ← ⍜⊡(Simpl′ @| "|LJ") 2_1 ⍜⊡(Simpl′ @- "#-F7") 2_1
 SimplC ← ⍜(⊡[2_2 2_0 0_2 0_0])("####"◌)
 Simpl  ← SimplC SimplB SimplR SimplL SimplT
 
-ResolveChar ← ⍣(
-  ˙⍤⊸≠@. ⊡1_1
-| ⍩@F ˙⍤ ↥ ∩(≍"-|") ⊃(⊡[0_1 1_0]|⊡[1_2 2_1])
-| ⍩@7 ˙⍤ ↥ ∩(≍"-|") ⊃(⊡[0_1 1_2]|⊡[1_0 2_1])
-| ⍩@J ˙⍤ ↥ ∩(≍"|-") ⊃(⊡[1_2 2_1]|⊡[0_1 1_0])
-| ⍩@L ˙⍤ ↥ ∩(≍"|-") ⊃(⊡[1_0 2_1]|⊡[0_1 1_2])
-| ⍩@- ˙⍤ ↥ ∩(≍"--") ⊃(⊡[0_1 2_1]|⊡[1_0 1_2])
-| ⍩@| ˙⍤ ↥ ∩(≍"||") ⊃(⊡[1_0 1_2]|⊡[0_1 2_1])
-| ⍩⊡1_1
-) Simpl
+ResolveChars′ ← (
+  # Letter ? Letter Expected Have
+  ⨬(@$◌|∘) /× ≡(↥⊃(=|=@.◌)°⊟) ⍉⊟ ⊃(⋅∘|⋅⋅∘|∘)
+)
+ResolveChars ← (
+  Simpl
+  ⊸=@. ⊸⊡1_1
+  ⨬(¤⊙◌ # If middle is not dot, preserve char.
+  |     #
+    ◌
+    ⊡[0_1 1_0 2_1 1_2]
+    ⊃(ResolveChars′ @F "-||-"
+    | ResolveChars′ @7 "--||"
+    | ResolveChars′ @J "|--|"
+    | ResolveChars′ @L "||--"
+    | ResolveChars′ @- "----"
+    | ResolveChars′ @| "||||"
+    )
+    ⊂₆
+    ▽⊸≠@$
+  )
+)
+ResolveChar ← ⨬(⋅∘|°¤⊙◌) =1⊸⧻ ResolveChars ⟜(⊡1_1)
 
 ResolveM ← (
   ⊸△                        # Dims M ? M
@@ -95,3 +108,4 @@ Clusters ← (
 
 # ≡(⧻°□) Clusters ResolveM M
 # ≡&p ResolveM M
+MToCost ResolveM M
