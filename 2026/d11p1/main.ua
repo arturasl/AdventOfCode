@@ -1,15 +1,22 @@
-~Cmd {Mul Val Lo Hi}
+┌─╴Cmd
+  ~ {Mul Val Lo Hi}
 
-&rl(Cmd⍣(
+  Parse ← Cmd⍣(
     ⍩(⊃(1|⋕|⨬(⊃(∘|∞)|¯∞)⋅⊃(⊢=@<|⋅⋕))) °$"acc = acc + _ if acc _ _"
   | ⍩(⊃(¯1|⋕|⨬(⊃(∘|∞)|¯∞)⋅⊃(⊢=@<|⋅⋕)))°$"acc = _ - acc if acc _ _"
   | ⍩(⊃(1|⋕|¯∞∞))°$"acc = acc + _"
   | ⍩(⊃(¯1|⋕|¯∞∞)) °$"acc = _ - acc"
   )
-)0
 
-⊃(∘|2026)
-∧(
-  ↧⊃(>Cmd.Lo|<Cmd.Hi|Cmd.Val|Cmd.Mul|⋅∘)
-  ⨬(⋅⋅∘|+⊙×)
-)
+  # Ok ? Cmd Num
+  IsInBetween ← ↧⊃(>Cmd.Lo|<Cmd.Hi)
+
+  # Acc ? Cmd Acc
+  Calc′ ← +⊙×⊃(Cmd.Val|Cmd.Mul)
+  Calc  ← ⨬(⋅∘|∘) ⊃(Cmd.IsInBetween|Cmd.Calc′|⋅∘)
+└─╴
+
+&rlCmd.Parse 0
+M ←
+
+∧Cmd.Calc M 2026
