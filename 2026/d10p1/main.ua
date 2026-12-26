@@ -36,10 +36,14 @@ Visit ← (
   remove ¯1_¯1
 )
 
-Solve ← (
+DistanceMap ← (
   ⊃(∘|Extract @S⋅∘)Extract @@  # Starts Ends M ? M
-  ⊃(⋅∘|¤Visit⊙⋅∘)              # Ends Visisted ? Starts Ends M
-  ≡get
+  Visit⊙⋅∘                     # Visisted ? Starts Ends M
+)
+
+Solve ← (
+  ⊃(⊙◌ Extract @S|¤□DistanceMap) # Ends Visisted ? M
+  ≡(get ⊙°□)
   /+
 )
 
