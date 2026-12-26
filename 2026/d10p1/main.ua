@@ -21,16 +21,14 @@ Next ← (
   ≡⍆
 )
 
+# Start Ends M
+SolveSingle ← -1⧻⊢path(Next⊙⋅∘|˜∊⊢)¤
+
 Solve ← (
   ⊃(∘|Extract @S⋅∘)Extract @@  # Starts Ends M ? M
-  path(
-    Next⊙⋅∘ # Next ? Cur Ends M
-  | ≍
-  | /+/+⌵-
-  )
-  ⊢
-  -1⧻
+  ⊙⊃(¤|⋅¤)
+  ≡SolveSingle
+  /+
 )
 
-≡(&p Solve°□) Ms
-# Solve°□⊢ Ms
+/×≡(Solve°□) Ms

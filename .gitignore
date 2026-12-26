@@ -1,6 +1,7 @@
 ./jj
-**/large.in
-**/small.in
+**/*.in
+**/*.out
+**/*.txt
 **/in
 **/*.png
 **/*.dot
