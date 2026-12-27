@@ -1,9 +1,21 @@
 SS           ← ⊃(⋅∘|∘)
 IntIntersect ← ⊂⊃(↥∩⊢|↧∩⊣)
+IntUnion     ← ⊂⊃(↧∩⊢|↥∩⊣)
+IntIsOk      ← >⊃(⊢|⊣)
 IntArrNegSnd ← ≡[⊃(⊢|×¯1⊣)]
 IntArrClean ← (
-  ▽⊸(≡(>⊃(⊢|⊣)))            # IntArrWoEmpty ? IntArr
+  ▽⊸(≡IntIsOk)              # IntArrWoEmpty ? IntArr
   IntArrNegSnd⍆IntArrNegSnd # IntArrSortedFstNegSnd ? IntArr
+  ⊃(∘|[¯∞_¯∞])
+  ∧(
+    ⊙°⊂                                 # CurInt PrevInt IntArrWoPrev ? CurInt IntArr
+    ◡(IntIsOk IntIntersect ⊙[⊃(⊢|+1⊣)]) # ShouldMerge CurInt PrevInt ? CurInt PrevInt
+    ⨬(⊂₃                                # IntArrWBoth ? CurInt PrevInt IntArr
+    | ⊂IntUnion                         # IntArrWMerged ? CurInt PrevInt IntArr
+    )
+  )
+  ⇌
+  ↘₁
 )
 IntArrLen ← /+≡(-⊃(⊢|⊣))
 
@@ -44,7 +56,7 @@ L [2026_2027]
   ≡(⊃(Cmd.RCalcCur|Cmd.RCalcPrev)SS) # NextSols1 NextSols2 ? Sols FixedCmd
   IntArrClean ⊂                      # NextSols ? NextSols1 NextSols2
   ⊃(-1⋅∘|∘)                          # NextLvl NextSols ? NextSols Lvl
-  ⊃(⊙∘|&p$"_: len = _, M = _"⊃(+1|⋅IntArrLen|⋅∘))
+  ⊃(⊙∘|&p$"_: len = _"⊃(+1|⋅IntArrLen))
 | ≠0
 )
 IntArrLen◌
