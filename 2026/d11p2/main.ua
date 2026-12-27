@@ -26,10 +26,10 @@ M ←
 L ← ⧻M
 
 L [2026]
-⍢(⊃(⋅∘|∘)                                              # Sols Lvl ? Lvl CurSol
-  ◡(≡(⊃(Cmd.RCalcCur|Cmd.RCalcPrev)⊃(˜⊡ M◌|∘)) ⊙(¤-1)) # NextSols1 NextSols2 Sols Lvl ? Sols Lvl
-  ◴▽⊸(≠∞)⊂                                             # NextSols ? NextSols1 NextSols2
-  ⊃(-1⋅⋅∘|∘)                                           # NextLvl NextSols ? NextSols CurSols Lvl
+⍢(⊃(⋅∘|¤⊡⊃(-1|M)|∘)                       # Sols FixedCmd Lvl ? Lvl CurSol
+  ≡(⊃(Cmd.RCalcCur|Cmd.RCalcPrev)⊃(⋅∘|∘)) # NextSols1 NextSols2 ? Sols FixedCmd
+  ◴▽⊸(≠∞)⊂                                # NextSols ? NextSols1 NextSols2
+  ⊃(-1⋅∘|∘)                               # NextLvl NextSols ? NextSols Lvl
   ⊃(⊙∘|&p$"_: _"⊃(+1|⋅⧻))
 | ≠0
 )
