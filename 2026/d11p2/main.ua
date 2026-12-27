@@ -29,23 +29,19 @@
 M ←
 L ← ⧻M
 
-# Lvl SolsM ? Calc Lvl SolsM
+# Lvl CurSol NextSol ? Calc Lvl CurSol
 Up! ← (
-  ◡(°□⊡)                    # Sols Lvl SolsM ? Lvl SolsM
-  ◡(≡(^0⊃(˜⊡ M◌|∘)) ⊙(¤-1)) # Cur Sols Lvl ? Sols Lvl
-  ▽⊸(≠∞)                    # CurWoInf ? Cur
-  ◴
-  ⊃(⋅∘|∘)⍜⊡(□⍆⊂°□)⊃(⊙∘-1◌◌|∘|⋅⋅∘)
+  ⊃(⋅∘|∘)                   # Sols Lvl ? Lvl CurSol
+  ◡(≡(^0⊃(˜⊡ M◌|∘)) ⊙(¤-1)) # NextSols Sols Lvl ? Sols Lvl
+  ▽⊸(≠∞)                    # NextSolsWoInf ? NextSols
+  ⊃(⋅⋅∘|⋅∘|∘)               # Lvl CurSols NextSols ? NextSols CurSols Lvl
 )
 
-↯ +1L □[]
-⍜⊣(□⊂2026°□)
-
-L
+L [2026]
 ⍢(Up!Cmd.RCalcCur
   Up!Cmd.RCalcPrev
-  -1
-  ⊃(⊙∘|&p$"_: _"⊃(+1⋅∘|∘)⧻°□⤚⊡)
+  ⊃(-1|◴⊂⋅⋅⊙∘)
+  ⊃(⊙∘|&p$"_: _"⊃(+1|⋅⧻))
 | ≠0
 )
-⧻°□⊢◌
+⧻◌
